@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lawrence Orata — Crew Portfolio</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== Reset ===== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html,body { height: 100%; }
+
+  /* ===== Theme Colors (fast-food) ===== */
+  :root{
+    --ketchup:#ff3a3a;
+    --mustard:#fdb812;
+    --bun:#5b3e26;
+    --cream:#fff7ec;
+    --dark:#1c1b22;
+    --panel: rgba(20,18,22,0.7);
+    --ticket: rgba(255,255,255,0.04);
+  }
+
+  body{
+    font-family: "Quicksand", "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #0f0f11 0%, #17151a 100%);
+    color: var(--cream);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  /* ===== Grill Smoke Background (texture) ===== */
+  body::after{
+    content:"";
+    position:fixed; inset:0; z-index:-2;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(255,255,255,0.02) 0 10%, transparent 30%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0 2px, transparent 2px 6px);
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+    pointer-events:none;
+  }
+
+  /* ===== Header / Menu-board ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(12,10,12,0.65), rgba(18,16,18,0.55));
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+  }
+  .menu {
+    max-width:1100px;
+    margin: 10px auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px;
+    gap: 20px;
+  }
+
+  .brand {
+    display:flex; align-items:center; gap:12px;
+  }
+  .brand .logo-badge {
+    width:56px; height:56px; border-radius:12px;
+    background: linear-gradient(135deg,var(--ketchup),#ff7a4a);
+    display:flex; align-items:center; justify-content:center;
+    font-size:28px; box-shadow:0 6px 18px rgba(255,58,58,0.18);
+    border:3px solid rgba(255,255,255,0.06);
+  }
+  .brand h1 {
+    font-family: "Montserrat", "Quicksand";
+    font-weight:800;
+    font-size:18px;
+    color:var(--cream);
+    letter-spacing:0.6px;
+  }
+  .brand p { font-size:12px; color:#ffefda; opacity:0.9; margin-top:2px; }
+
+  /* menu-board */
+  nav.menu-board {
+    display:flex; gap:14px; align-items:center;
+    background: linear-gradient(180deg, rgba(27,20,18,0.9), rgba(40,28,20,0.7));
+    padding:10px 14px; border-radius:10px;
+    box-shadow: inset 0 -4px 10px rgba(0,0,0,0.5);
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  nav.menu-board a {
+    color: var(--mustard);
+    text-decoration:none;
+    font-weight:700;
+    padding:8px 14px;
+    border-radius:8px;
+    display:inline-flex; gap:8px; align-items:center;
+    transition: all .18s ease;
+    font-size:14px;
+  }
+  nav.menu-board a:hover{
+    background: linear-gradient(90deg, rgba(253,184,18,0.12), rgba(255,58,58,0.06));
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(253,184,18,0.06);
+    color: var(--cream);
+  }
+
+  /* ===== Hero / Intro ===== */
+  .hero {
+    max-width:1100px; margin:28px auto 18px; padding:22px;
+    display:grid; grid-template-columns: 220px 1fr; gap:26px; align-items:center;
+  }
+
+  .avatar {
+    width:220px; height:220px; border-radius:16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08));
+    border:3px solid rgba(255,255,255,0.04);
+    overflow:hidden; position:relative; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+  .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  .hero-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:18px 20px; border-radius:14px; border:1px dashed rgba(255,255,255,0.03);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+
+  .hero-card h2 {
+    color: var(--ketchup);
+    font-family: "Montserrat";
+    letter-spacing:0.8px;
+    margin-bottom:8px;
+    font-size:22px;
+  }
+  .tagline {
+    color:#ffdcb0;
+    margin-bottom:12px;
+    font-size:14px;
+  }
+  .crew-badges { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+
+  .badge {
+    display:inline-flex; gap:8px; align-items:center;
+    padding:8px 12px; border-radius:999px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+    font-weight:700; color:var(--cream); font-size:13px;
+  }
+  .badge .dot {
+    width:10px; height:10px; border-radius:50%;
+  }
+  .dot.ketchup { background:var(--ketchup); box-shadow:0 4px 12px rgba(255,58,58,0.12); }
+  .dot.mustard { background:var(--mustard); box-shadow:0 4px 12px rgba(253,184,18,0.12); }
+
+  /* ===== Sections container ===== */
+  main { max-width:1100px; margin:24px auto; padding:6px 18px 80px; display:grid; gap:28px; }
+
+  .section-head {
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .section-title {
+    display:flex; gap:12px; align-items:center;
+    font-family:"Montserrat"; letter-spacing:1.5px; font-size:16px; color:var(--mustard);
+  }
+  .section-sub { color:#ffefda; opacity:0.9; font-size:13px; }
+
+  /* ===== Order-ticket card style (work/edu/repo) ===== */
+  .grid {
+    display:grid; grid-template-columns: repeat(2, 1fr); gap:18px;
+  }
+  .ticket {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08));
+    border-left: 8px solid var(--ketchup);
+    border-radius: 12px;
+    padding:16px;
+    box-shadow: 0 18px 45px rgba(10,6,6,0.6);
+    position:relative;
+    overflow:hidden;
+  }
+  .ticket::before{
+    /* receipt perforation */
+    content:"";
+    position:absolute; top:12px; right:-18px;
+    width:36px; height:36px; background:var(--ticket);
+    border-radius:50%;
+    box-shadow: -6px 0 0 var(--ticket);
+    transform:rotate(15deg);
+    opacity:0.8;
+  }
+  .ticket h3 { color:var(--bun); font-size:18px; margin-bottom:6px; }
+  .ticket .muted { color:#ffdcb0; font-size:13px; display:block; margin-bottom:10px; }
+  .ticket p { color:#fff2dd; line-height:1.5; font-size:14px; }
+
+  /* order meta row */
+  .meta {
+    display:flex; justify-content:space-between; gap:12px; margin-top:12px; align-items:center;
+  }
+  .chip {
+    background: rgba(0,0,0,0.3);
+    padding:6px 10px; border-radius:999px; font-weight:700; font-size:13px;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+
+  /* ===== Skills section as condiment bottles ===== */
+  .condiments {
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .condiment {
+    flex: 1 1 220px; background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.06));
+    border-radius:10px; padding:12px; position:relative; overflow:hidden;
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+  }
+  .condiment h4 { color:var(--bun); font-size:15px; margin-bottom:8px; }
+  .condiment p { color:#ffdcb0; font-size:13px; margin-bottom:10px; }
+  .condiment .ketchup-bar {
+    height:12px; width:100%; background: rgba(0,0,0,0.25); border-radius:999px; overflow:hidden;
+  }
+  .condiment .ketchup-bar > span {
+    display:block; height:100%; width:0%; background: linear-gradient(90deg,var(--ketchup), #ff7a4a); border-radius:999px;
+    transition: width 1200ms cubic-bezier(.22,.9,.32,1);
+  }
+
+  /* ===== Repos / Projects style with mustard accents ===== */
+  .project {
+    background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.06));
+    border-radius:12px; padding:14px;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .project .cta {
+    display:inline-block; margin-top:10px; padding:8px 12px; border-radius:8px;
+    background: linear-gradient(90deg, rgba(253,184,18,0.12), rgba(255,58,58,0.03));
+    color:var(--mustard); font-weight:800; text-decoration:none; border:1px solid rgba(253,184,18,0.12);
+    transition: transform .14s ease;
+  }
+  .project .cta:hover { transform: translateY(-3px); color:var(--cream); }
+
+  /* ===== Footer / diner strip ===== */
+  footer {
+    margin-top:40px; padding:30px 14px; text-align:center;
+    background: linear-gradient(180deg, rgba(18,16,16,0.85), rgba(10,8,8,0.85));
+    border-top:1px solid rgba(255,255,255,0.02);
+    color:#ffdcb0;
+  }
+
+  /* ===== Responsive ===== */
+  @media(max-width:920px) {
+    .hero { grid-template-columns: 1fr; gap:16px; padding:10px; }
+    .grid { grid-template-columns: 1fr; }
+    .menu-board { display:none; }
+    .brand h1 { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+  <!-- background canvas for smoke/ember -->
+  <canvas id="smokeCanvas" style="position:fixed; inset:0; z-index:-3; pointer-events:none;"></canvas>
+
+  <header>
+    <div class="menu">
+      <div class="brand">
+        <div class="logo-badge" aria-hidden>🍔</div>
+        <div>
+          <h1>Lawrence Orata</h1>
+          <p>Fast-Food Crew • Quick Service • Crew Ops</p>
+        </div>
+      </div>
+
+      <nav class="menu-board" aria-label="Main menu">
+        <a href="#about">🍟 About</a>
+        <a href="#experience">🧾 Experience</a>
+        <a href="#education">🎓 Education</a>
+        <a href="#skills">🧂 Skills</a>
+        <a href="#certifications">📜 Certs</a>
+        <a href="#projects">🛠 Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / ABOUT -->
+  <section class="hero" id="about">
+    <div class="avatar">
+      <img id="profileImg" src="crew-avatar.jpg" alt="Lawrence Orata — Crew Avatar">
+    </div>
+    <div class="hero-card">
+      <h2 id="heroName">Lawrence Angelo Orata</h2>
+      <div class="tagline" id="heroTag">Fast-food Crew Member dedicated to delivering quick, friendly, and consistent service.</div>
+
+      <div class="crew-badges">
+        <div class="badge"><span class="dot ketchup"></span> Quick Service</div>
+        <div class="badge"><span class="dot mustard"></span> Team Player</div>
+        <div class="badge"><span class="dot ketchup"></span> POS Operation</div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:12px; align-items:center;">
+        <div style="font-size:13px; color:#ffdcb0; font-weight:700;">Shift Ready</div>
+        <div style="flex:1; height:10px; background:rgba(0,0,0,0.25); border-radius:12px; overflow:hidden;">
+          <div style="width:78%; height:100%; background:linear-gradient(90deg,var(--mustard),#ffd36b);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- EXPERIENCE -->
+    <div>
+      <div class="section-head">
+        <div>
+          <div class="section-title">🧾 EXPERIENCE</div>
+          <div class="section-sub">Order-ticket style work history</div>
+        </div>
+      </div>
+
+      <div class="grid" id="experience"></div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div>
+      <div class="section-head" style="margin-top:8px;">
+        <div>
+          <div class="section-title">🎓 EDUCATION</div>
+          <div class="section-sub">Training & academic background</div>
+        </div>
+      </div>
+
+      <div class="grid" id="education"></div>
+    </div>
+
+    <!-- SKILLS -->
+    <div>
+      <div class="section-head">
+        <div>
+          <div class="section-title">🧂 SKILLS</div>
+          <div class="section-sub">Condiments: your core strengths</div>
+        </div>
+      </div>
+
+      <div class="condiments" id="skills"></div>
+    </div>
+
+    <!-- CERTIFICATIONS -->
+    <div>
+      <div class="section-head">
+        <div>
+          <div class="section-title">📜 CERTIFICATIONS</div>
+          <div class="section-sub">Food safety, customer service & more</div>
+        </div>
+      </div>
+
+      <div class="grid" id="certifications"></div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div>
+      <div class="section-head">
+        <div>
+          <div class="section-title">🛠 PROJECTS</div>
+          <div class="section-sub">Tools & repos made for crew operations</div>
+        </div>
+      </div>
+
+      <div class="grid" id="projects"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div style="max-width:1100px; margin:0 auto;">
+      <div style="font-weight:800; letter-spacing:0.6px; color:var(--mustard);">🍔 Lawrence Orata — Fast-Food Crew Portfolio</div>
+      <div style="margin-top:8px; color:#ffdcb0; font-size:13px;">Built with care • Crew-ready • © <span id="year"></span></div>
+    </div>
+  </footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== Data Loading =====
+  async function loadData() {
+    try {
+      const res = await fetch('data.json');
+      const data = await res.json();
+
+      // ABOUT
+      document.getElementById('heroName').textContent = data.about.name;
+      document.getElementById('heroTag').textContent = data.about.bio;
+      document.getElementById('profileImg').src = data.about.image;
+
+      // EXPERIENCE
+      const expEl = document.getElementById('experience');
+      expEl.innerHTML = data.work.map(job => `
+        <article class="ticket" role="article">
+          <h3>${job.title}</h3>
+          <span class="muted">${job.date}</span>
+          <p>${job.description}</p>
+          <div class="meta">
+            <div class="chip">Shift</div>
+            <div class="chip">Fast-Paced</div>
+          </div>
+        </article>
+      `).join('');
+
+      // EDUCATION
+      const eduEl = document.getElementById('education');
+      eduEl.innerHTML = data.education.map(e => `
+        <article class="ticket" role="article">
+          <h3>${e.degree}</h3>
+          <span class="muted">${e.school} • ${e.year}</span>
+          <p>${e.details}</p>
+          <div class="meta"><div class="chip">Student</div><div class="chip">IT Focus</div></div>
+        </article>
+      `).join('');
+
+      // SKILLS — condiment bars
+      const skillsEl = document.getElementById('skills');
+      skillsEl.innerHTML = data.skills.map(s => {
+        // parse level to percentage if numeric or string like "90%"
+        const pct = typeof s.level === 'string' ? s.level : (s.level + '%');
+        return `
+        <div class="condiment" aria-label="${s.name}">
+          <h4>${s.name}</h4>
+          <p>${s.tools}</p>
+          <div class="ketchup-bar"><span style="width:${pct}"></span></div>
+        </div>`;
+      }).join('');
+
+      // CERTIFICATIONS
+      const certEl = document.getElementById('certifications');
+      certEl.innerHTML = data.certifications.map(c => `
+        <div class="ticket">
+          <h3>${c}</h3>
+          <span class="muted">Certification</span>
+          <p>Verified completion</p>
+          <div class="meta"><div class="chip">Credential</div></div>
+        </div>
+      `).join('');
+
+      // PROJECTS / REPOS
+      const projEl = document.getElementById('projects');
+      projEl.innerHTML = data.repositories.map(r => `
+        <article class="project">
+          <h3 style="color:var(--bun)">${r.name}</h3>
+          <p style="color:#fff3dc">${r.description}</p>
+          <a class="cta" href="${r.url}" target="_blank" rel="noopener">View Repo</a>
+        </article>
+      `).join('');
+
+      // animate progress bars (ensure they render)
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.ketchup-bar > span').forEach(el => {
+          const w = el.style.width || '0%';
+          el.style.width = '0%';
+          setTimeout(()=> el.style.width = w, 50);
+        });
+      });
+
+    } catch (err) {
+      console.error('Failed to load data.json', err);
+      // fallback: show message in main area
+      const main = document.querySelector('main');
+      main.innerHTML = '<div style="padding:40px; text-align:center; color:#ffcccc">Could not load data.json — make sure the file exists next to index.html</div>';
+    }
+  }
+  loadData();
+
+  // ===== Smoke / Ember Canvas =====
+  const canvas = document.getElementById('smokeCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = innerWidth;
+  let H = canvas.height = innerHeight;
+
+  window.addEventListener('resize', () => { W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+  // create smoke puffs
+  const puffs = Array.from({length: 26}).map(()=>({
+    x: Math.random()*W,
+    y: H + Math.random()*200,
+    r: 10 + Math.random()*40,
+    vx: (Math.random()-0.5)*0.3,
+    vy: 0.3 + Math.random()*0.6,
+    a: 0.02 + Math.random()*0.06,
+    alpha: 0.02 + Math.random()*0.18
+  }));
+
+  function drawSmoke(){
+    ctx.clearRect(0,0,W,H);
+    // subtle ember glow at bottom
+    const grd = ctx.createLinearGradient(0,H*0.85,0,H);
+    grd.addColorStop(0, "rgba(255,80,30,0.02)");
+    grd.addColorStop(1, "rgba(255,140,50,0.06)");
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, H*0.85, W, H*0.15);
+
+    for (let p of puffs){
+      p.x += p.vx;
+      p.y -= p.vy;
+      p.r += 0.02;
+      p.alpha = Math.max(0, p.alpha - p.a*0.01);
+
+      const g = ctx.createRadialGradient(p.x, p.y, p.r*0.05, p.x, p.y, p.r);
+      g.addColorStop(0, `rgba(255,255,255,${p.alpha*0.6})`);
+      g.addColorStop(1, `rgba(200,200,200,0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+
+      if (p.y + p.r < -20 || p.alpha <= 0) {
+        p.x = Math.random()*W;
+        p.y = H + Math.random()*120;
+        p.r = 8 + Math.random()*36;
+        p.vx = (Math.random()-0.5)*0.3;
+        p.vy = 0.4 + Math.random()*0.7;
+        p.a = 0.02 + Math.random()*0.06;
+        p.alpha = 0.02 + Math.random()*0.18;
+      }
+    }
+    requestAnimationFrame(drawSmoke);
+  }
+  drawSmoke();
+
+  // Optional: small parallax on mouse move for fun (subtle)
+  window.addEventListener('mousemove', e => {
+    const px = (e.clientX - W/2)/W*6;
+    const py = (e.clientY - H/2)/H*6;
+    document.querySelectorAll('.ticket').forEach((t,i)=>{
+      const rx = px * (i%2 === 0 ? 1 : -1);
+      const ry = py * (i%2 === 0 ? 1 : -1);
+      t.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    });
+  });
+
+</script>
+</body>
+</html>

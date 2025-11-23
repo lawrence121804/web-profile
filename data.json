@@ -1,0 +1,65 @@
+{
+  "about": {
+    "name": "Lawrence Angelo Orata",
+    "image": "la.jpg",
+    "bio": "Fast-food Crew Member dedicated to delivering quick, friendly, and consistent customer service. Skilled in multitasking, order preparation, and maintaining smooth store operations — like running a perfectly timed kitchen rush. 🍟⚡"
+  },
+
+  "work": [
+    {
+      "title": "Service Crew | QuickBite Express",
+      "date": "Mar 2024 - Present",
+      "description": "Handles order taking, food preparation, and customer service. Ensures fast and accurate service while maintaining high standards of cleanliness and teamwork."
+    },
+    {
+      "title": "Kitchen Assistant | BurgerTown Grill",
+      "date": "Jun 2022 - Feb 2024",
+      "description": "Prepared ingredients, assembled orders, and kept the kitchen workflow smooth during peak hours. Assisted in maintaining inventory and ensuring food quality."
+    }
+  ],
+
+  "education": [
+    {
+      "degree": "Bachelor of Science in Information Technology",
+      "school": "Cagayan State University",
+      "year": "2022 - Present",
+      "details": "Studying IT while gaining real-world customer service experience in fast-paced environments."
+    }
+  ],
+
+  "skills": [
+    { "name": "Customer Service", "tools": "POS handling, Order-taking, Complaint resolution", "level": "90%" },
+    { "name": "Operations", "tools": "Food prep, Inventory support, Cleanliness maintenance", "level": "85%" },
+    { "name": "Multitasking", "tools": "Kitchen coordination, Rush-hour efficiency", "level": "92%" }
+  ],
+
+  "certifications": [
+    "Food Safety and Sanitation",
+    "Customer Service Essentials",
+    "Basic First Aid Training"
+  ],
+
+  "visualDesign": {
+    "theme": "Fast-food inspired",
+    "colors": ["#FF3A3A", "#FDBA12", "#FFFFFF", "#222222"],
+    "elements": [
+      "Rounded badge-style sections",
+      "Ketchup-and-mustard color accents",
+      "Menu-board inspired headers",
+      "Friendly, bold typography"
+    ]
+  },
+
+  "repositories": [
+    {
+      "name": "Order-Queue Tracker",
+      "description": "A simple POS-style dashboard for logging and tracking orders in real time.",
+      "url": "https://github.com/lawrence-orata/order-queue-tracker"
+    },
+    {
+      "name": "FastFood Crew Portfolio",
+      "description": "A personal portfolio themed around fast-food operations and workflow efficiency.",
+      "url": "https://github.com/lawrence-orata/crew-portfolio"
+    }
+  ]
+}
